@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!-- for web page to look similar on mobile -->
+    <title>Power Generation Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo-container">
+            <img src="{% static 'images/KPC_logo.png' %}" alt="Kiwi Power Consultation Logo" class="logo">
+        </div>
+        <div class="site-title">
+            <h1 class="company-name">Kiwi Power Consultation Ltd</h1>
+            <h3 class="subtitle">Power Generation Dashboard</h3>
+            <a href="#">Visualizing Global Energy Trends</a>
+        </div>
+    </header>
+    {% block article %}
+    <section class="container">
+        <h1>Renewable Generation</h1>
+        <h2>Tracking the power generation of the world and comparing how much is renewable vs non-renewable.</h2>
+        <p>Power generation can be categorised as either Renewable or Non-renewable. 
+            Renewable energy is created by utilizing natural processes that are continuosly replensihed. This gives a seemingly limitless supply of energy that can be aquired over time, making it alot more sustainable than its non-renewable counterpart. 
+            Non-renewable energy is made from resources that exist in finite amounts and take millions of years to form. Once these resources are consumed they realistically cannot be replaced on a human timescale.
+            On top of not being sustainable in the long term, non-renewable energy is associated with higher emissions which contribute to air and water pollution.</p>
+        </section>
+    {% endblock %}
+
+    {% block content %}
+    <main class="container">
+        <h1>==================== Statistics ====================</h1>
+        <section class="container">
+            <h2> Global Power Generation</h2>
+            <p class="description">Of the power generated globally, renewable and non-renewable are similar in numbers. Renewable is only slightly higher than non-renewable at 53.8%, 
+                and is expected to keep growing as the finite resources used by non-renewable energy depletes and environmental awareness increases.</p>
+            <img src="{% static 'charts/global_generation.png' %}" alt="Global Generation Chart">
+        </section>
+
+        <section class="container">
+            <h2>Renewable Energy Breakdown</h2>
+            <p class="description">These are 8 modes of renewable generation. This donut chart shows how much each mode typically contributes to the global amount of usable renewable energy. </p>
+            <img src="{% static 'charts/renewable_breakdown.png' %}" alt="Renewable Breakdown Chart">
+        </section>
+
+        <section class="container">
+            <h2>Trends in Renewable Power Generation (1997–2017)</h2>
+            <p class="description">This line chart visualizes the long term trends in renewable power generation from 1997 to 2017, across four sources: Hydro, Goethermal, Solar, and Biofuel.
+                Hydro is in a league of its own with its contribution to renewable energy being the highest of the four. Our studies suggest this is due to its high popularity for being a consistent and reliable method of generation, as well as its potential for higher capacity output. 
+                Biofuel and solar are quite similar in contribution with a steady growing influence in recent years thanks to government incentives and global iniatives aimed at diversifying the range of renewable options.
+                Geothermal contribution has remained somewhat constant with no significant growth over this period. This could be due to the limited and specific geothermal locations in the world.
+            </p>
+            <img src="{% static 'charts/renewable_trends.png' %}" alt="Trends Line Chart">
+        </section>
+    </main>
+
+    <footer>
+        &copy; Kiwi Power Consultation Ltd. All rights reserved.
+    </footer>
+    {% endblock %}
+</body>
+
+</html>
